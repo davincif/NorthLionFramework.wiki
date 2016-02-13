@@ -52,25 +52,76 @@ void add(int place)
 	}
 }
 
+void del(int place)
+{
+	ONE_WAY_LIST *conductor, *ant;
+	int aux;
+
+	conductor = head;
+	ant = head;
+	for(aux = 1; conductor != NULL && aux < place; aux++)
+	{
+		ant = conductor;
+		conductor = conductor->next;
+	}
+
+	if(aux == place && conductor != NULL)
+	{
+		//had found the place to remove
+		if(ant == head)
+			head = ant->next;
+		else
+			ant->next = conductor->next;
+		free(conductor);
+	}else{
+		//the place to remove do not exist
+	}
+}
+
 void run_list()
 {
 	ONE_WAY_LIST *conductor;
 
 	for(conductor = head; conductor != NULL; conductor = conductor->next)
 	{
-		printf("num %d\n", conductor->num);
+		printf("(%d)", conductor->num);
+	}
+	printf("\n");
+}
+
+void delete_all()
+{
+	ONE_WAY_LIST *conductor;
+	for(conductor = head; conductor != NULL;)
+	{
+		head = conductor->next;
+		free(conductor);
+		conductor = head;
 	}
 }
 
 int main()
 {
- 	add(1); //head do not exist
- 	run_list();
- 	add(1); //at the beginning
- 	run_list();
- 	add(2); //at the middle
- 	run_list();
- 	add(5); //at the end
- 	run_list();
+	add(1); //head do not exist
+	add(1); //at the beginning
+	add(2); //at the middle
+	add(5); //at the end
+	add(5);
+	add(6);
+	add(7);
+	run_list();
+
+	del(6);
+	run_list();
+	del(1);
+	run_list();
+	del(5);
+	run_list();
+	del(5);
+	run_list();
+
+	delete_all();
+	run_list();
+
 	return 0;
 }
