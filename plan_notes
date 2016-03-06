@@ -2,22 +2,26 @@ Modules:
 	. Actor
 		- First of all, actors are: players, mobs, NPCs, walls, doors, gounrs, all interactive or noninteractive cenario elements...
 		- Actors may have one or more animation
-		- The programmer shall define an Actor before adding it. To do so, the programmer shall provide basic information, like name, ID. After that an an Actor is defined but without animation, sounds, controll events...
+		- The programmer shall define an Actor before adding it. To do so, the programmer shall provide basic information, like name, ID. After that an Actor is defined but without animation, sounds, controll events...
 		  Now the programmer defines the animations atteched to the actor definition (funtion from Animation module) *
 		  Now defines the sounds atteched to each animation (funtion from Animation module)
 		  Now the defines event watchers - if needed - and it behaves (funtion from Event module)
 		  Now add physical properties to this actor (funtion from Physics module). *
 		  *PS.: an actor needs these definition to be complet, without it, they still cannot be added.
-		# includes: Event
+		# includes: Event, Animation, Sound, Screen
 	. Animation
 		- this Module actualise the animations frames, and involk sounds when needed
 		- Animations can have on of more frame, a frame is one image. Animations may have sounds.
+		- also this module should make clear what are the frames to be prited, to make the Screen module work easier
+		# includes: Sound
 	. Sound
-		- provide interface SDL sound
+		- provide interface to SDL sound
 		- mantain data about all playing sounds in order to controll it when needed
 		- control background sounds
-	. Screnn
+	. Screen
 		- The SDL video management is this thread duty, it his, his only, his preciose.
+		- This module will search of the for the animations' frames to printed
+		# includes: Animation
 	. Event
 		- The SDL event management is this thread duty, it his, his only, his preciose.
 	. Physics

@@ -1,0 +1,26 @@
+git status
+
+git pull origin ~nome_do_branch~
+	para atualizar o seu branch local
+
+git push origin ~nome_do_branch~
+	para atualizar o branch no repositório remoto
+
+git checkout ~nome_do_branch~
+	switch entre os branchs
+
+git commit -m "mensagem"
+
+git log --pretty=oneline
+	mostrar todos os commits em uma linha cada
+	
+git reset --soft [numero_do_branch]
+git commit --amend -C [numero_do_branch]
+se ja deu push no commit errado: git push origin HEAD --force
+	substituir um commit anterior
+	
+git remote add origin [link_do_repositorio]
+	para add repo repositório remoto
+	
+git remote set-url origin [link_do_repositorio]
+	para alterar o link do repositório remoto
