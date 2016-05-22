@@ -1,0 +1,9 @@
+test options -
+	Comparison Operators: http://www.tldp.org/LDP/abs/html/comparison-ops.html
+	File test operators: http://www.tldp.org/LDP/abs/html/fto.html
+
+permission math -
+	http://www.cyberciti.biz/faq/how-linux-file-permissions-work/
+
+file over iterating in a directory -
+	http://www.cyberciti.biz/faq/bash-loop-over-file/
