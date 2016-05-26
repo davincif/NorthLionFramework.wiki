@@ -1,15 +1,14 @@
 title NLF General Thread Process Overview
 
-
+floating note left
+	i.n. = "if needed"
+end note
 start;
 :init all modules;
 floating note right
 	***1** there are to many
 	event's possibilites.
 	It needs its own diagram
-end note
-floating note left
-	i.n. = "if needed"
 end note
 fork
 	:Physics;
@@ -29,13 +28,13 @@ fork again
 	:Screen;
 	while (quit signal) is (false)
 		:actualize animations;
-		:actualize camera conditions
+		:actualize camera conditions;
 		:print animations in screens;
 		:print screens according to the camera on renderer;
 		:print renderer on windows;
 	endwhile
 fork again
-	:Soud_player;
+	:Sound_player;
 	while (quit signal) is (false)
 		:actualize receptor physical conditions;
 		:actualize receptor heard sounds;

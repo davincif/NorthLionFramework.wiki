@@ -5,6 +5,8 @@ title NLF Press Button Event -Jump-
 actor Gamer
 '******************'
 
+'LEMBRAR DE ADICIONAR UMA FUNÇÃO DO USUÁRIO ANTES DO PULO ACONTECER'
+
 '*****RELATIONS*****'
 Gamer -> Event_watcher : jump button pressed
 activate Event_watcher
