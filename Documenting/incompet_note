@@ -1,0 +1,26 @@
+THE FLOW TO CREATE A CHARACTER
+
+1º - user fulfil the xml with the actor(s) existente(s).
+	He may ask to remove actors (with a existent ID) or add a new one, as long as they have a different ID from the others already existent.
+	The mentioned xml must be ALL actors information: events definition, triggers, physical properties, all the animation.
+	e.g.: I've defined 2 animation, one of the character walking, and another running. Therefore, in the event section, I'll define something like "if I hit key 'Shift+d', changue animation 1->2" and "if a release key "shitf+d" change animation 2->1". Got it? The same with the physical properties.
+
+2º - the engine shall store the information of this actors saving as much memory as possible.
+
+3º - before creating an actor, the user shall create a screen, which is, essentially, a layer.
+	To do so, the user shall provide a desired position of the new screen in relation to the others, its size and orientation in each coordinate (center, left or right).
+
+4º - the user requires the creation of an actor.
+	The user shall provide the actor's ID and the screen number/ID where he wants it to appear. Than the engine will allocate the necessary memory and copy the necessary data. Remembering that, some things may not be necessary to copy, like the image itself, it can be only pointed.
+	Also there's a point to think here: is that necessary to create an espectial add-remove data struture here? How many actors a game may need at once? 1 or 2 thousands? 2000 unitys in a vector is definitely not much... but store 2000 positions unnecessarily... maybe a dinamic 10x20 matix may be the answere...
+
+5º - after this process, the created actor shall begin to appear at the windows with all physical and event porperties working.
+
+
+THE FLOW OF A CHARACTER DEATH
+
+1º - in the character defintion, back there in the xml file, the user sould had added a event like "if A colide with B, delete A"
+
+2º - then, when a collision A-with-B happens the his data must be cleaned from memory, it includes his data, physics and event properties, animatiom frames and sounds...
+	Very importante: his definition must NOT be cleaned! only if the user requires that specifically!
+	Also, remember that things like sounds and imagens may be shared between many actor of the same ID, so, to delete them from memory make sure that the actor being deleted is the last one of his kind.

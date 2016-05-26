@@ -1,0 +1,161 @@
+title NLF Structure Overview
+
+'*****RELATIONS*****'
+Physics *-- Physics_motion
+Event *-- Event_ani
+Event *-- Event_phys
+Event *-- Event_watcher
+Event_watcher o-- Actor
+Event_watcher o-- Physics
+Event_watcher o-- Event_ani
+Event_watcher o-- Event_phys
+Event_phys o-- Physics_motion
+Event_ani o-- Sound
+Event_ani o-- Animation
+Sound *-- Sound_eve
+Sound *-- Sound_ani
+Sound *-- Sound_player
+Sound_player o-- Sound_eve
+Sound_player o-- Sound_ani
+Animation o-- Sound
+Actor o-- Animation
+Actor o-- Event
+Actor o-- Parser
+Error *-- Error_types
+Error o-- Osservice
+Osservice o-- Error_types
+Screen o-- Animation
+'*******************'
+
+note as N1
+    __**CAUTION**__!
+    note the ciclo: __Event - Event_watcher - Actor__
+    it existe only because the Actor module
+    need to acess the Event module when an actor
+    are being defined or undefined. NO OTHER
+    ACESS TO Event MODULE SHALL BE PERFORMED
+    BY THE Actor MODULE!
+end note
+
+'*****INTERFACES*****'
+NLF : NLF_init()
+NLF : NLF_quit()
+note left of NLF
+    this module uses
+    all the others
+    modules
+end note
+
+class Actor {
+	NLF_Actor_init()
+	NLF_Actor_quit()
+	NLF_Actor_define()
+	NLF_Actor_undefine()
+	NLF_Actor_new()
+	NLF_Actor_destroy()
+}
+
+class Physics {
+	NLF_Physics_init()
+	NLF_Physics_quit()
+}
+
+class Physics_motion {
+	tuple list collided_actors
+	NLF_Physics_motion_init()
+	NLF_Physics_motion_quit()
+}
+
+class Screen {
+	void NLF_screen_init()
+	void NLF_screen_quit()
+	unsigned short int NLF_screen_add()
+	void NLF_screen_remove()
+	void NLF_screen_print()
+	void NLF_camera_move()
+	void NLF_camera_resize()
+	void NLF_camera_add_size()
+	void NLF_camera_setPosition()
+	void NLF_camera_realign()
+	void NLF_camera_reset()
+}
+
+Animation : NLF_Animation_init()
+Animation : NLF_Animation_quit()
+
+class Event {
+	NLF_Event_init()
+	NLF_Event_quit()
+}
+
+class Event_phys {
+	Event_phys : NLF_Event_phys_init()
+	Event_phys : NLF_Event_phys_quit()
+}
+
+class Event_ani {
+	NLF_Event_ani_init()
+	NLF_Event_ani_quit()
+}
+
+class Event_watcher {
+	NLF_Event_watcher_init()
+	NLF_Event_watcher_quit()
+}
+
+class Sound {
+	NLF_Sound_init()
+	NLF_Sound_quit()
+}
+
+class Sound_player {
+	NLF_Sound_player_init()
+	NLF_Sound_player_quit()
+}
+
+class Sound_eve {
+	NLF_Sound_eve_init()
+	NLF_Sound_eve_quit()
+}
+
+class Sound_ani{
+	NLF_Sound_ani_init()
+	NLF_Sound_ani_quit()
+}
+
+class Error {
+	void NLF_error_init()
+	void NLF_error_quit()
+	void NLF_error_make_file_crash_report()
+	NLF_ErrorOrigin NLF_error_origin()
+	NLF_bool NLF_error_or_warning()
+	NLF_Error NLF_error_set_path()
+	NLF_bool NLF_error_set_flag()
+	void NLF_error_clean_flag()
+	NLF_Error NLF_error_get_flag()
+}
+
+class Error_types {
+	typedef enum NLF_ErrorOrigin
+	typedef enum NLF_Error
+}
+
+Error : NLF_error_get_flag()
+note right of Error
+    this module is used
+    by all the others,
+    except the Osservice
+end note
+
+class Osservice {
+	NLF_bool NLF_OSS_check_directory_existence()
+	NLF_Error NLF_OSS_create_directory()
+	NLF_SystemType NLF_OSS_type()
+	unsigned short int NLF_OSS_bits()
+	NLF_bool NLF_OSS_check_file_existence()
+}
+
+class Parser {
+	NLF_Error NLF_Parser_check()
+}
+'********************'

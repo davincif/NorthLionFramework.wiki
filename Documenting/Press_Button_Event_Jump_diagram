@@ -1,0 +1,57 @@
+title NLF Press Button Event -Jump-
+
+
+'*****ENTITIES*****'
+actor Gamer
+'******************'
+
+'*****RELATIONS*****'
+Gamer -> Event_watcher : jump button pressed
+activate Event_watcher
+note left
+	i.n. = "if needed"
+end note
+note over Event_watcher
+    when pop the event
+    button from SDL
+end note
+Event_watcher -> Event_ani : change animation
+deactivate Event_watcher
+Event_ani -> Animation : change animation
+activate Animation
+note over Animation
+	change the current
+	animation pointer
+end note
+Animation -> Sound_player : play ani. backsound i.n.
+deactivate Animation
+activate Sound_player
+note over Sound_player
+	start the
+	background sound
+end note
+Sound_player --> Animation : done
+deactivate Sound_player
+Animation --> Event_ani : done
+Event_ani -> Sound_player : pop a song i.n.
+activate Sound_player
+note over Sound_player : pop the sound
+Sound_player --> Event_ani	: done
+deactivate Sound_player
+activate Event_ani
+note over Event_ani
+	call the user
+	func. i.n.
+end note
+Event_ani --> Event_watcher : done
+deactivate Event_ani
+Event_watcher -> Physics : do what the definition xml file said to with the actor physics
+activate Physics
+note over Physics
+	call the user
+	func. i.n.
+end note
+Physics --> Event_watcher : done
+deactivate Physics
+Event_watcher --> Gamer : player sees crazy things =)
+'*****RELATIONS*****'

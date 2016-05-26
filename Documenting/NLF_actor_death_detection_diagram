@@ -1,0 +1,80 @@
+title NLF Actor Death By Collision Detection
+
+
+'*****RELATIONS*****'
+Event_watcher -> Event_phys : any collision event to process?
+note left
+	i.n. = "if needed"
+
+	The status of the collisions
+	will be updated by a thread
+	probably running in the
+	physics module
+
+	By the way, Event_watcher is also a thread
+end note
+Event_phys -> Physics_motion : acess the collided_actors tuple list
+note left Physics_motion
+	the collision tuple list is
+	open, so this acess may
+	be done at Event_phys module.
+end note
+Physics_motion --> Event_phys : done
+activate Event_phys
+note over Event_phys
+	is there any collision
+	which may start an event?
+	Run through all collided
+	actors, calling his
+	respective user's
+	functions, i.n..
+end note
+Event_phys --> Event_watcher : return those actors whose shall die
+deactivate Event_phys
+Event_watcher -> Actor : delete actor 'A'
+note over Event_watcher
+	iterate over all returned
+	actors deleting them
+end note
+Actor -> Animation : delete all from actor 'A'
+activate Animation
+note over Animation
+	check if 'A' is the
+	las of the kind, if so,
+	delete the imagens if not,
+	delete the pointers.
+end note
+Animation --> Actor : done
+deactivate Animation
+Actor -> Sound : delete all from actor 'A'
+activate Sound
+note over Sound
+	check if 'A' is the
+	las of the kind, if so,
+	delete the sound if not,
+	delete the pointers.
+	PS.: also delete from
+	Sound_eve and Sound_ani
+end note
+Sound --> Actor : done
+deactivate Sound
+Actor -> Event : delete all from actor 'A'
+Event -> Event_phys : delete all from actor 'A'
+Event_phys -> Physics_motion : delete all from actor 'A'
+activate Physics_motion
+note over Physics_motion : deleting
+Physics_motion --> Event_phys : done
+deactivate Physics_motion
+activate Event_phys
+note over Event_phys : deletig
+Event_phys --> Event : done
+deactivate Event_phys
+activate Event
+note over Event : deleting
+Event --> Actor : done
+deactivate Event
+activate Actor
+note over Actor : deleting
+Actor --> Event_watcher : done
+deactivate Actor
+'*****RELATIONS*****'
