@@ -80,8 +80,16 @@ class Screen {
 	void NLF_camera_reset()
 }
 
-Animation : NLF_Animation_init()
-Animation : NLF_Animation_quit()
+class Animation {
+	NLF_Animation_init()
+	NLF_Animation_quit()
+	NLF_Animation_add()
+	NLF_Animation_remove()
+	NLF_Animation_toggle()
+	NLF_Animation_stop()
+	NLF_Animation_refresh()
+	NLF_Animation__change_way()
+}
 
 class Event {
 	NLF_Event_init()

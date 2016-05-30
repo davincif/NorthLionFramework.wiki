@@ -1,0 +1,28 @@
+title NLF Actor Definition
+
+
+start;
+:def. xml got;
+:check on Parser;
+if(is ok?) then (yes)
+	repeat
+		:take the next actor;
+		repeat
+			:take the next animation;
+			:store;
+			repeat
+				:take the next sound;
+				:store;
+			repeat while(is there more sounds?) is (yes)
+		repeat while(is there more animation?) is (yes)
+		repeat
+			:take the next event;
+			:store the trigger;
+			:store the action;
+			:store the call back funtion;
+		repeat while(is there more event?) is (yes)
+	repeat while(is there more actor?) is (yes)
+else (no)
+	:return error;
+endif
+end
