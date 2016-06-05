@@ -24,7 +24,9 @@ Actor o-- Parser
 Error *-- Error_types
 Error o-- Osservice
 Osservice o-- Error_types
+Screen *-- Screen_essential
 Screen o-- Animation
+Animation o-- Screen_essential
 '*******************'
 
 note as N1
@@ -78,6 +80,10 @@ class Screen {
 	void NLF_camera_setPosition()
 	void NLF_camera_realign()
 	void NLF_camera_reset()
+}
+
+class Screen_essential {
+	SDL_Renderer *window_rederer
 }
 
 class Animation {
