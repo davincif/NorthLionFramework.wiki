@@ -47,3 +47,6 @@ cloning another branch but master:
 	* experimental
 	  master
 	font: http://stackoverflow.com/questions/67699/clone-all-remote-branches-with-git
+
+git rename an olde branch
+	https://help.github.com/articles/changing-a-commit-message/
